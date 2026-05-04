@@ -1,0 +1,35 @@
+namespace BuhlerInterview.GeolocationSF.Logging
+{
+    public class FileLogger : ILogger
+    {
+        private readonly string _categoryName;
+        private readonly string _filePath;
+        private static readonly object _lock = new();
+
+        public FileLogger(string categoryName, string filePath)
+        {
+            _categoryName = categoryName;
+            _filePath = filePath;
+        }
+
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+
+        public bool IsEnabled(LogLevel logLevel) => logLevel >= LogLevel.Information;
+
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
+        {
+            if (!IsEnabled(logLevel))
+                return;
+
+            var message = $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} [{logLevel}] {_categoryName}: {formatter(state, exception)}";
+
+            if (exception != null)
+                message += Environment.NewLine + exception;
+
+            lock (_lock)
+            {
+                File.AppendAllText(_filePath, message + Environment.NewLine);
+            }
+        }
+    }
+}

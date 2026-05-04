@@ -1,0 +1,8 @@
+locationid,Applicant,FacilityType,cnn,LocationDescription,Address,blocklot,block,lot,permit,Status,FoodItems,X,Y,Latitude,Longitude,Schedule,dayshours,NOISent,Approved,Received,PriorPermit,ExpirationDate,Location
+1,Burger Stand,Push Cart,1000,TEST ST,100 TEST ST,,,,,APPROVED,Burgers: fries,0,0,37.7749,-122.4194,,,,,,,, 
+2,Taco Truck,Truck,2000,MAIN ST,200 MAIN ST,,,,,APPROVED,Tacos: burritos,0,0,37.7850,-122.4100,,,,,,,, 
+3,Pizza Place,Truck,3000,OAK ST,300 OAK ST,,,,,REQUESTED,Pizza: pasta,0,0,37.7900,-122.4050,,,,,,,, 
+4,Hot Dog Cart,Push Cart,4000,ELM ST,400 ELM ST,,,,,APPROVED,Hot dogs: soda,0,0,0,0,,,,,,,, 
+5,Sushi Bar,Truck,5000,PINE ST,500 PINE ST,,,,,APPROVED,Sushi: sashimi,0,0,37.7600,-122.4300,,,,,,,, 
+6,Duplicate Burgers,Push Cart,6000,TEST ST,600 TEST ST,,,,,APPROVED,Burgers: fries,0,0,37.7700,-122.4250,,,,,,,, 
+7,Empty Items,Truck,7000,PARK ST,700 PARK ST,,,,,APPROVED,,0,0,37.7650,-122.4200,,,,,,,, 
